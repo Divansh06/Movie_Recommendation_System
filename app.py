@@ -125,16 +125,23 @@ movies = pickle.load(open('movies.pkl', 'rb'))
 similarity = pickle.load(open('similarity.pkl', 'rb'))
 
 # ---- POSTER FUNCTION ----
+import os
+import requests
+from dotenv import load_dotenv
+
+load_dotenv()
+
+API_KEY = os.getenv("TMDB_API_KEY")
+
 def get_poster(movie_id):
     try:
-        url = "https://api.themoviedb.org/3/movie/{}?api_key=77077feb42addd4e8a8e80198602ced4".format(movie_id)
+        url = "https://api.themoviedb.org/3/movie/{}?api_key={}".format(movie_id, API_KEY)
         data = requests.get(url, timeout=15).json()
         if 'poster_path' in data and data['poster_path']:
             return "https://image.tmdb.org/t/p/w500/" + data['poster_path']
         return "https://via.placeholder.com/500x750?text=No+Poster"
     except:
         return "https://via.placeholder.com/500x750?text=No+Poster"
-
 # ---- RECOMMEND FUNCTION ----
 def recommend(movie):
     movie_index = movies[movies['title'] == movie].index[0]
